@@ -20,7 +20,7 @@ export const ToastContainer: React.FC = () => {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.96 }}
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            className="pointer-events-auto flex items-start gap-3 rounded-2xl bg-[#1A1A1F] text-[#FAF7F0] px-4 py-3.5 shadow-2xl border border-[#D4A24C]/30"
+            className="pointer-events-auto flex items-start gap-3 rounded-2xl bg-[var(--brand-ink)] text-[var(--brand-surface)] px-4 py-3.5 shadow-2xl border border-[var(--brand-accent)]/30"
           >
             <span className="mt-0.5 shrink-0">
               {toast.variant === 'success' ? (
@@ -28,13 +28,13 @@ export const ToastContainer: React.FC = () => {
               ) : toast.variant === 'danger' ? (
                 <AlertCircle className="w-4 h-4 text-[#FF5C6C]" />
               ) : (
-                <Sparkles className="w-4 h-4 text-[#D4A24C]" />
+                <Sparkles className="w-4 h-4 text-[var(--brand-accent)]" />
               )}
             </span>
             <div className="flex-1 min-w-0">
               <p className="text-sm font-medium leading-snug">{toast.title}</p>
               {toast.description && (
-                <p className="text-xs text-[#FAF7F0]/70 mt-0.5 leading-relaxed">
+                <p className="text-xs text-[var(--brand-surface)]/70 mt-0.5 leading-relaxed">
                   {toast.description}
                 </p>
               )}
@@ -43,7 +43,7 @@ export const ToastContainer: React.FC = () => {
               type="button"
               onClick={() => removeToast(toast.id)}
               aria-label="Dismiss notification"
-              className="text-[#FAF7F0]/50 hover:text-[#FAF7F0] transition-colors cursor-pointer"
+              className="text-[var(--brand-surface)]/50 hover:text-[var(--brand-surface)] transition-colors cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>

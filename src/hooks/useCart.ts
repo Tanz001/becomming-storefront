@@ -1,11 +1,12 @@
 import { useMemo } from 'react';
-import { PRODUCTS } from '../data/catalog';
+import { useCatalogProducts } from '../store/useTenant';
 import { useStore } from '../store/useStore';
 import { getPlanChargePrice, getPlanMonthlyPrice, PROMO_CODES } from '../utils/format';
 
 export function useCart() {
   const cart = useStore((s) => s.cart);
   const promoCode = useStore((s) => s.promoCode);
+  const products = useCatalogProducts();
   const addToCart = useStore((s) => s.addToCart);
   const removeFromCart = useStore((s) => s.removeFromCart);
   const updateCartQuantity = useStore((s) => s.updateCartQuantity);
@@ -17,7 +18,7 @@ export function useCart() {
   const detailedItems = useMemo(() => {
     return cart
       .map((item) => {
-        const product = PRODUCTS.find((p) => p.id === item.productId);
+        const product = products.find((p) => p.id === item.productId);
         if (!product) return null;
         const unitMonthly = getPlanMonthlyPrice(product.monthlyPrice, item.plan);
         const unitCharge = getPlanChargePrice(product.monthlyPrice, item.plan);
@@ -30,7 +31,7 @@ export function useCart() {
         };
       })
       .filter((x): x is NonNullable<typeof x> => x !== null);
-  }, [cart]);
+  }, [cart, products]);
 
   const itemCount = useMemo(
     () => cart.reduce((acc, item) => acc + item.quantity, 0),

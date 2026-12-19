@@ -56,7 +56,7 @@ export const MagneticButton: React.FC<MagneticButtonProps> = ({
         ? 'btn-secondary-wipe'
         : variant === 'outline-light'
           ? 'btn-secondary-light'
-          : 'rounded-full text-[#1A1A1F] hover:bg-[#1A1A1F]/5 transition-colors';
+          : 'rounded-full text-[var(--brand-ink)] hover:bg-[var(--brand-ink)]/5 transition-colors';
 
   return (
     <button

@@ -1,11 +1,4 @@
-export type CategoryId =
-  | 'all'
-  | 'weight-management'
-  | 'hormone-therapy'
-  | 'hair-restoration'
-  | 'skin-dermatology'
-  | 'sexual-wellness'
-  | 'longevity';
+export type CategoryId = string;
 
 export type BillingPlan = 'monthly' | 'quarterly';
 
@@ -22,7 +15,7 @@ export interface Product {
   id: string;
   slug: string;
   name: string;
-  category: Exclude<CategoryId, 'all'>;
+  category: string;
   categoryLabel: string;
   subtitle: string;
   description: string;
@@ -44,7 +37,7 @@ export interface Product {
 }
 
 export interface CategoryTile {
-  id: Exclude<CategoryId, 'all'>;
+  id: string;
   title: string;
   eyebrow: string;
   description: string;
@@ -90,6 +83,25 @@ export interface OrderRecord {
     zip: string;
   };
   paymentLast4: string;
+  paymentMethod?: 'paypal' | 'card';
+  paypalOrderId?: string;
+  affiliateId?: string;
+  brandName?: string;
+}
+
+export interface StorefrontBranding {
+  brandName: string;
+  tagline: string;
+  logoUrl: string;
+  faviconUrl: string;
+  primaryColor: string;
+  accentColor: string;
+  supportEmail: string;
+  subdomain: string;
+  customDomain: string;
+  isPublished: boolean;
+  metaTitle: string;
+  metaDescription: string;
 }
 
 export interface ToastMessage {

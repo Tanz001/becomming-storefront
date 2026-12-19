@@ -10,6 +10,7 @@ interface AppState {
   promoCode: string | null;
   lastOrder: OrderRecord | null;
   cookieDismissed: boolean;
+  tenantId: string;
 
   // Ephemeral UI state
   cartOpen: boolean;
@@ -35,6 +36,7 @@ interface AppState {
 
   setLastOrder: (order: OrderRecord) => void;
   dismissCookie: () => void;
+  setTenantId: (id: string) => void;
 
   setCartOpen: (open: boolean) => void;
   setWishlistOpen: (open: boolean) => void;
@@ -56,6 +58,7 @@ export const useStore = create<AppState>()(
       promoCode: null,
       lastOrder: null,
       cookieDismissed: false,
+      tenantId: '',
 
       cartOpen: false,
       wishlistOpen: false,
@@ -155,6 +158,7 @@ export const useStore = create<AppState>()(
 
       setLastOrder: (order) => set({ lastOrder: order }),
       dismissCookie: () => set({ cookieDismissed: true }),
+      setTenantId: (id) => set({ tenantId: id }),
 
       setCartOpen: (open) => set({ cartOpen: open }),
       setWishlistOpen: (open) => set({ wishlistOpen: open }),
@@ -187,6 +191,7 @@ export const useStore = create<AppState>()(
         promoCode: state.promoCode,
         lastOrder: state.lastOrder,
         cookieDismissed: state.cookieDismissed,
+        tenantId: state.tenantId,
       }),
     }
   )

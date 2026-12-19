@@ -30,14 +30,14 @@ export function flyToCart(sourceEl: HTMLElement | null, onArrive?: () => void): 
   clone.style.borderRadius = '16px';
   clone.style.zIndex = '9999';
   clone.style.pointerEvents = 'none';
-  clone.style.background = 'linear-gradient(135deg, #FFD27A 0%, #D4A24C 55%, #1A1A1F 100%)';
+  clone.style.background = 'linear-gradient(135deg, var(--brand-accent-soft) 0%, var(--brand-accent) 55%, var(--brand-ink) 100%)';
   clone.style.boxShadow = '0 14px 32px rgba(212, 162, 76, 0.45)';
   clone.style.border = '1px solid rgba(255, 255, 255, 0.7)';
   clone.style.display = 'flex';
   clone.style.alignItems = 'center';
   clone.style.justifyContent = 'center';
   clone.innerHTML =
-    '<span style="font-family: Playfair Display, serif; font-weight: 700; color: #1A1A1F; font-size: 18px;">B</span>';
+    '<span style="font-family: Playfair Display, serif; font-weight: 700; color: var(--brand-ink); font-size: 18px;">B</span>';
 
   document.body.appendChild(clone);
 

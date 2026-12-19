@@ -63,7 +63,7 @@ export const TESTIMONIALS: Testimonial[] = [
     program: 'Semaglutide Program',
     quote:
       'Everything felt calm and deeply respectful from day one. My provider answered every question thoughtfully, and for the first time a wellness plan actually fit into my life.',
-    duration: '6 months with Becoming',
+    duration: '6 months with this clinic',
     rating: 5,
   },
   {
@@ -73,7 +73,7 @@ export const TESTIMONIALS: Testimonial[] = [
     program: 'Hair Restoration Serum',
     quote:
       'No awkward clinic visits and no guessing. The packaging looks refined on my shelf, dries in seconds, and my check-in provider walked me through what to expect.',
-    duration: '5 months with Becoming',
+    duration: '5 months with this clinic',
     rating: 5,
   },
   {
@@ -83,7 +83,7 @@ export const TESTIMONIALS: Testimonial[] = [
     program: 'Anti-Aging Skin Rx',
     quote:
       'I had tried harsh retinoids before and always quit. Having a custom-buffered strength paired with real dermatology guidance made staying consistent effortless.',
-    duration: '4 months with Becoming',
+    duration: '4 months with this clinic',
     rating: 5,
   },
   {
@@ -93,7 +93,7 @@ export const TESTIMONIALS: Testimonial[] = [
     program: 'NAD+ Longevity Elixir',
     quote:
       'Transparent pricing, thoughtful unboxing, and zero hidden fees. My clinician took time to align my dosing schedule with travel and training weeks.',
-    duration: '7 months with Becoming',
+    duration: '7 months with this clinic',
     rating: 5,
   },
   {
@@ -103,7 +103,7 @@ export const TESTIMONIALS: Testimonial[] = [
     program: 'Restorative Balance Rx',
     quote:
       'Feeling genuinely listened to matters so much. Messaging my care team feels personal, calm, and never rushed—exactly how modern healthcare should feel.',
-    duration: '3 months with Becoming',
+    duration: '3 months with this clinic',
     rating: 5,
   },
 ];
@@ -167,7 +167,7 @@ export const FAQS: FaqItem[] = [
   },
   {
     id: 'faq-4',
-    question: 'Is Becoming safe and regulated?',
+    question: 'Is this clinic safe and regulated?',
     answer:
       'Your health history is reviewed individually by board-certified, state-licensed U.S. clinicians. All prescriptions are dispensed solely by licensed U.S. pharmacies that adhere to strict quality, safety, and sterility standards.',
   },
@@ -187,7 +187,7 @@ export const FAQS: FaqItem[] = [
     id: 'faq-7',
     question: 'Which states do you serve?',
     answer:
-      'Becoming partners with a nationwide network of licensed clinicians across all 50 U.S. states and Washington, D.C. Specific prescription availability may vary slightly based on state pharmacy regulations.',
+      'This clinic works with a nationwide network of licensed clinicians across all 50 U.S. states and Washington, D.C. Specific prescription availability may vary slightly based on state pharmacy regulations.',
   },
   {
     id: 'faq-8',

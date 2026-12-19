@@ -37,7 +37,7 @@ export const ScrollProgress: React.FC = () => {
           type="button"
           onClick={() => scrollToTarget(0)}
           aria-label="Back to top"
-          className="fixed bottom-6 left-6 z-40 h-11 w-11 rounded-full bg-[#FAF7F0]/90 backdrop-blur-md border border-[#E6DFCF] text-[#1A1A1F] flex items-center justify-center shadow-lg hover:border-[#D4A24C] hover:text-[#B8741A] transition-all cursor-pointer"
+          className="fixed bottom-6 left-6 z-40 h-11 w-11 rounded-full bg-[var(--brand-surface)]/90 backdrop-blur-md border border-[var(--brand-border)] text-[var(--brand-ink)] flex items-center justify-center shadow-lg hover:border-[var(--brand-accent)] hover:text-[var(--brand-accent-deep)] transition-all cursor-pointer"
         >
           <ArrowUp className="w-4 h-4" />
         </button>

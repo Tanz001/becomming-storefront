@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { BrandLogo } from './BrandLogo';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
+import { useBrand } from '../../store/useTenant';
 
 interface PageLoaderProps {
   onComplete: () => void;
@@ -12,6 +13,7 @@ export const PageLoader: React.FC<PageLoaderProps> = ({ onComplete }) => {
   const logoWrapRef = useRef<HTMLDivElement>(null);
   const [hidden, setHidden] = useState(false);
   const prefersReduced = useReducedMotion();
+  const tagline = useBrand()?.tagline || 'Starts Here.';
 
   useEffect(() => {
     if (prefersReduced) {
@@ -76,13 +78,13 @@ export const PageLoader: React.FC<PageLoaderProps> = ({ onComplete }) => {
     <div
       ref={containerRef}
       aria-hidden="true"
-      className="fixed inset-0 z-[9999] bg-[#0F0F12] flex flex-col items-center justify-center gap-4"
+      className="fixed inset-0 z-[9999] bg-[var(--brand-primary)] flex flex-col items-center justify-center gap-4"
       style={{ clipPath: 'inset(0% 0% 0% 0%)' }}
     >
       <div ref={logoWrapRef} className="flex flex-col items-center gap-3">
         <BrandLogo variant="dark" animate />
-        <span className="text-[11px] uppercase tracking-[0.28em] text-[#D4A24C]/85">
-          Starts Here.
+        <span className="text-[11px] uppercase tracking-[0.28em] text-[var(--brand-accent)]/85">
+          {tagline}
         </span>
       </div>
     </div>

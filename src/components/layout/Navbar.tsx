@@ -10,10 +10,9 @@ import { scrollToTarget } from '../../hooks/useLenis';
 import { cn } from '../../utils/format';
 
 const NAV_LINKS = [
-  { label: 'Programs', href: '#programs' },
-  { label: 'How It Works', href: '#how-it-works' },
-  { label: 'Results', href: '#results' },
-  { label: 'FAQ', href: '#faq' },
+  { label: 'Programs', href: '/programs', type: 'route' as const },
+  { label: 'About', href: '/about', type: 'route' as const },
+  { label: 'Contact', href: '/contact', type: 'route' as const },
 ];
 
 export const Navbar: React.FC = () => {
@@ -31,7 +30,6 @@ export const Navbar: React.FC = () => {
   const setCartOpen = useStore((s) => s.setCartOpen);
   const setWishlistOpen = useStore((s) => s.setWishlistOpen);
   const setSearchOpen = useStore((s) => s.setSearchOpen);
-  const setQuizOpen = useStore((s) => s.setQuizOpen);
   const setAccountOpen = useStore((s) => s.setAccountOpen);
 
   useEffect(() => {
@@ -56,8 +54,12 @@ export const Navbar: React.FC = () => {
     setMobileOpen(false);
   }, [location.pathname]);
 
-  const handleNavClick = (href: string) => {
+  const handleNavClick = (href: string, type: 'route' | 'hash' = 'hash') => {
     setMobileOpen(false);
+    if (type === 'route') {
+      navigate(href);
+      return;
+    }
     if (!isHome) {
       navigate('/');
       window.setTimeout(() => scrollToTarget(href), 280);
@@ -66,7 +68,8 @@ export const Navbar: React.FC = () => {
     }
   };
 
-  const useDarkText = scrolled || !isHome;
+  const heroTone = document.documentElement.dataset.heroTone;
+  const useDarkText = scrolled || !isHome || heroTone === 'light';
 
   return (
     <>
@@ -75,7 +78,7 @@ export const Navbar: React.FC = () => {
           'fixed top-0 left-0 right-0 z-50 transition-all duration-400',
           hidden && !mobileOpen ? '-translate-y-full' : 'translate-y-0',
           useDarkText
-            ? 'bg-[#FAF7F0]/80 backdrop-blur-xl border-b border-[#E6DFCF]/90 shadow-[0_4px_24px_rgba(15,15,18,0.04)]'
+            ? 'bg-[var(--brand-surface)]/80 backdrop-blur-xl border-b border-[var(--brand-border)]/90 shadow-[0_4px_24px_rgba(15,15,18,0.04)]'
             : 'bg-transparent border-b border-transparent'
         )}
       >
@@ -85,7 +88,7 @@ export const Navbar: React.FC = () => {
             to="/"
             onClick={() => isHome && scrollToTarget(0)}
             className="flex items-center shrink-0 focus-visible:outline-none"
-            aria-label="BECOMING Home"
+            aria-label="Storefront home"
           >
             <BrandLogo variant={useDarkText ? 'light' : 'dark'} compact />
           </Link>
@@ -99,16 +102,16 @@ export const Navbar: React.FC = () => {
               <button
                 key={link.href}
                 type="button"
-                onClick={() => handleNavClick(link.href)}
+                onClick={() => handleNavClick(link.href, link.type)}
                 className={cn(
                   'relative text-sm font-medium whitespace-nowrap shrink-0 cursor-pointer py-1 transition-colors group',
                   useDarkText
-                    ? 'text-[#1A1A1F]/80 hover:text-[#1A1A1F]'
-                    : 'text-[#FAF7F0]/85 hover:text-[#FAF7F0]'
+                    ? 'text-[var(--brand-ink)]/80 hover:text-[var(--brand-ink)]'
+                    : 'text-[var(--brand-surface)]/85 hover:text-[var(--brand-surface)]'
                 )}
               >
                 {link.label}
-                <span className="absolute left-0 right-0 -bottom-0.5 h-[1px] bg-[#D4A24C] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300" />
+                <span className="absolute left-0 right-0 -bottom-0.5 h-[1px] bg-[var(--brand-accent)] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300" />
               </button>
             ))}
           </nav>
@@ -122,8 +125,8 @@ export const Navbar: React.FC = () => {
               className={cn(
                 'h-10 w-10 rounded-full flex items-center justify-center transition-colors cursor-pointer shrink-0',
                 useDarkText
-                  ? 'text-[#1A1A1F] hover:bg-[#1A1A1F]/6'
-                  : 'text-[#FAF7F0] hover:bg-[#FAF7F0]/12'
+                  ? 'text-[var(--brand-ink)] hover:bg-[var(--brand-ink)]/6'
+                  : 'text-[var(--brand-surface)] hover:bg-[var(--brand-surface)]/12'
               )}
             >
               <Search className="w-[18px] h-[18px]" />
@@ -136,13 +139,13 @@ export const Navbar: React.FC = () => {
               className={cn(
                 'hidden sm:flex relative h-10 w-10 rounded-full items-center justify-center transition-colors cursor-pointer shrink-0',
                 useDarkText
-                  ? 'text-[#1A1A1F] hover:bg-[#1A1A1F]/6'
-                  : 'text-[#FAF7F0] hover:bg-[#FAF7F0]/12'
+                  ? 'text-[var(--brand-ink)] hover:bg-[var(--brand-ink)]/6'
+                  : 'text-[var(--brand-surface)] hover:bg-[var(--brand-surface)]/12'
               )}
             >
               <Heart className="w-[18px] h-[18px]" />
               {wishlistCount > 0 && (
-                <span className="absolute top-1 right-1 min-w-[16px] h-4 px-1 rounded-full bg-[#1A1A1F] text-[#FAF7F0] text-[10px] font-semibold flex items-center justify-center tabular-nums">
+                <span className="absolute top-1 right-1 min-w-[16px] h-4 px-1 rounded-full bg-[var(--brand-ink)] text-[var(--brand-surface)] text-[10px] font-semibold flex items-center justify-center tabular-nums">
                   {wishlistCount}
                 </span>
               )}
@@ -155,8 +158,8 @@ export const Navbar: React.FC = () => {
               className={cn(
                 'hidden sm:flex h-10 w-10 rounded-full items-center justify-center transition-colors cursor-pointer shrink-0',
                 useDarkText
-                  ? 'text-[#1A1A1F] hover:bg-[#1A1A1F]/6'
-                  : 'text-[#FAF7F0] hover:bg-[#FAF7F0]/12'
+                  ? 'text-[var(--brand-ink)] hover:bg-[var(--brand-ink)]/6'
+                  : 'text-[var(--brand-surface)] hover:bg-[var(--brand-surface)]/12'
               )}
             >
               <User className="w-[18px] h-[18px]" />
@@ -170,15 +173,15 @@ export const Navbar: React.FC = () => {
               className={cn(
                 'relative h-10 w-10 rounded-full flex items-center justify-center transition-colors cursor-pointer shrink-0',
                 useDarkText
-                  ? 'text-[#1A1A1F] hover:bg-[#1A1A1F]/6'
-                  : 'text-[#FAF7F0] hover:bg-[#FAF7F0]/12'
+                  ? 'text-[var(--brand-ink)] hover:bg-[var(--brand-ink)]/6'
+                  : 'text-[var(--brand-surface)] hover:bg-[var(--brand-surface)]/12'
               )}
             >
               <ShoppingBag className="w-[18px] h-[18px]" />
               {itemCount > 0 && (
                 <span
                   id="navbar-cart-badge"
-                  className="absolute top-1 right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-gold-gradient text-[#1A1A1F] text-[10px] font-bold flex items-center justify-center tabular-nums shadow-sm"
+                  className="absolute top-1 right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-gold-gradient text-[var(--brand-ink)] text-[10px] font-bold flex items-center justify-center tabular-nums shadow-sm"
                 >
                   {itemCount}
                 </span>
@@ -188,10 +191,10 @@ export const Navbar: React.FC = () => {
             <MagneticButton
               variant="gold"
               size="sm"
-              onClick={() => setQuizOpen(true)}
+              onClick={() => navigate('/programs')}
               className="hidden md:inline-flex ml-1"
             >
-              Get Started
+              View programs
             </MagneticButton>
 
             <button
@@ -201,8 +204,8 @@ export const Navbar: React.FC = () => {
               className={cn(
                 'lg:hidden h-10 w-10 rounded-full flex items-center justify-center transition-colors cursor-pointer shrink-0',
                 useDarkText
-                  ? 'text-[#1A1A1F] hover:bg-[#1A1A1F]/6'
-                  : 'text-[#FAF7F0] hover:bg-[#FAF7F0]/12'
+                  ? 'text-[var(--brand-ink)] hover:bg-[var(--brand-ink)]/6'
+                  : 'text-[var(--brand-surface)] hover:bg-[var(--brand-surface)]/12'
               )}
             >
               <Menu className="w-5 h-5" />
@@ -219,7 +222,7 @@ export const Navbar: React.FC = () => {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-0 z-[70] bg-[#0F0F12] text-[#FAF7F0] flex flex-col justify-between p-6"
+            className="fixed inset-0 z-[70] bg-[var(--brand-primary)] text-[var(--brand-surface)] flex flex-col justify-between p-6"
           >
             <div className="flex items-center justify-between h-14">
               <BrandLogo variant="dark" compact />
@@ -227,7 +230,7 @@ export const Navbar: React.FC = () => {
                 type="button"
                 onClick={() => setMobileOpen(false)}
                 aria-label="Close menu"
-                className="h-11 w-11 rounded-full border border-[#FAF7F0]/20 flex items-center justify-center text-[#FAF7F0] cursor-pointer"
+                className="h-11 w-11 rounded-full border border-[var(--brand-surface)]/20 flex items-center justify-center text-[var(--brand-surface)] cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -245,8 +248,8 @@ export const Navbar: React.FC = () => {
                     duration: 0.5,
                     ease: [0.22, 1, 0.36, 1],
                   }}
-                  onClick={() => handleNavClick(link.href)}
-                  className="text-left font-display text-4xl sm:text-5xl text-[#FAF7F0] hover:text-[#D4A24C] transition-colors cursor-pointer"
+                  onClick={() => handleNavClick(link.href, link.type)}
+                  className="text-left font-display text-4xl sm:text-5xl text-[var(--brand-surface)] hover:text-[var(--brand-accent)] transition-colors cursor-pointer"
                 >
                   {link.label}
                 </motion.button>
@@ -263,9 +266,9 @@ export const Navbar: React.FC = () => {
                     setMobileOpen(false);
                     setWishlistOpen(true);
                   }}
-                  className="inline-flex items-center gap-2 text-sm text-[#FAF7F0]/75 hover:text-[#FAF7F0] py-2 pr-4 cursor-pointer"
+                  className="inline-flex items-center gap-2 text-sm text-[var(--brand-surface)]/75 hover:text-[var(--brand-surface)] py-2 pr-4 cursor-pointer"
                 >
-                  <Heart className="w-4 h-4 text-[#D4A24C]" />
+                  <Heart className="w-4 h-4 text-[var(--brand-accent)]" />
                   Saved ({wishlistCount})
                 </button>
                 <button
@@ -274,9 +277,9 @@ export const Navbar: React.FC = () => {
                     setMobileOpen(false);
                     setAccountOpen(true);
                   }}
-                  className="inline-flex items-center gap-2 text-sm text-[#FAF7F0]/75 hover:text-[#FAF7F0] py-2 cursor-pointer"
+                  className="inline-flex items-center gap-2 text-sm text-[var(--brand-surface)]/75 hover:text-[var(--brand-surface)] py-2 cursor-pointer"
                 >
-                  <User className="w-4 h-4 text-[#D4A24C]" />
+                  <User className="w-4 h-4 text-[var(--brand-accent)]" />
                   Patient Portal
                 </button>
               </motion.div>
@@ -294,12 +297,12 @@ export const Navbar: React.FC = () => {
                 className="w-full"
                 onClick={() => {
                   setMobileOpen(false);
-                  setQuizOpen(true);
+                  navigate('/programs');
                 }}
               >
-                Take the 2-Minute Quiz
+                View programs
               </MagneticButton>
-              <p className="text-xs text-center text-[#FAF7F0]/50">
+              <p className="text-xs text-center text-[var(--brand-surface)]/50">
                 Licensed U.S. Providers · Free Consultation · Discreet Delivery
               </p>
             </motion.div>
