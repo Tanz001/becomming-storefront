@@ -1,0 +1,6 @@
+{
+  "name": "BECOMING",
+  "description": "Physician-guided wellness programs, delivered discreetly to your door. Personalized to your body, your goals, your pace.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
