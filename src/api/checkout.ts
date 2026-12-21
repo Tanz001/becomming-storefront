@@ -79,12 +79,20 @@ export async function createPayPalCheckoutOrder(input: {
   promoCode: string | null;
 }): Promise<CreatedPayPalOrder> {
   const { subdomain, host } = resolveStoreKey();
+  const token = localStorage.getItem('becoming_patient_token');
+  if (!token) {
+    throw new Error('Create a patient account to buy products.');
+  }
   const res = await fetch(`${apiBase()}/api/v1/checkout/paypal/orders`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${token}`,
+    },
     body: JSON.stringify({
       store: subdomain,
       host,
+      channel: 'storefront',
       items: input.items,
       customer: input.customer,
       promoCode: input.promoCode,

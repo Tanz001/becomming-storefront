@@ -1,9 +1,15 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { CheckCircle2, Heart, Package, ShieldCheck, X } from 'lucide-react';
 import { useStore } from '../../store/useStore';
 import { formatCurrencyExact } from '../../utils/format';
+import {
+  fetchPatientSession,
+  patientAccountUrl,
+  setPatientToken,
+  type PatientSession,
+} from '../../api/patientAuth';
 
 export const AccountModal: React.FC = () => {
   const navigate = useNavigate();
@@ -13,6 +19,12 @@ export const AccountModal: React.FC = () => {
   const wishlistCount = useStore((s) => s.wishlist.length);
   const setWishlistOpen = useStore((s) => s.setWishlistOpen);
   const pushToast = useStore((s) => s.pushToast);
+  const [patient, setPatient] = useState<PatientSession | null>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    void fetchPatientSession().then(setPatient);
+  }, [open]);
 
   return (
     <AnimatePresence>
@@ -47,12 +59,45 @@ export const AccountModal: React.FC = () => {
             <div>
               <p className="eyebrow">Patient Portal</p>
               <h2 className="font-display text-3xl text-[var(--brand-ink)] mt-1">
-                Welcome back.
+                {patient ? `Hi, ${patient.firstName}.` : 'Create an account to buy.'}
               </h2>
               <p className="text-sm text-[var(--brand-muted)] mt-1.5">
-                Track active clinical reviews, saved programs, and discreet shipments in one calm space.
+                {patient
+                  ? `Signed in as ${patient.email}.`
+                  : 'Sign up on the main Becoming site. We keep a record that you came from this storefront so partner commission stays attached.'}
               </p>
             </div>
+
+            {!patient && (
+              <div className="grid grid-cols-2 gap-3">
+                <a
+                  href={patientAccountUrl('signup')}
+                  className="rounded-2xl bg-[var(--brand-ink)] text-[var(--brand-surface)] px-4 py-3 text-center text-sm font-semibold"
+                >
+                  Sign up
+                </a>
+                <a
+                  href={patientAccountUrl('login')}
+                  className="rounded-2xl bg-white border border-[var(--brand-border)] px-4 py-3 text-center text-sm font-semibold text-[var(--brand-ink)]"
+                >
+                  Sign in
+                </a>
+              </div>
+            )}
+
+            {patient && (
+              <button
+                type="button"
+                onClick={() => {
+                  setPatientToken(null);
+                  setPatient(null);
+                  pushToast('Signed out', 'Create or sign in to an account before checkout.');
+                }}
+                className="text-xs font-semibold text-[var(--brand-ink)] border-b border-[var(--brand-accent)] pb-0.5 cursor-pointer"
+              >
+                Sign out
+              </button>
+            )}
 
             {lastOrder ? (
               <div className="rounded-2xl bg-white border border-[var(--brand-border)] p-4 space-y-3">

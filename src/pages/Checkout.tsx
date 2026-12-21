@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
@@ -18,6 +18,7 @@ import { MagneticButton } from '../components/ui/MagneticButton';
 import { PayPalCheckoutButtons } from '../components/checkout/PayPalCheckoutButtons';
 import { cn, formatCurrency, formatCurrencyExact } from '../utils/format';
 import type { CapturedOrder } from '../api/checkout';
+import { fetchPatientSession, patientAccountUrl, type PatientSession } from '../api/patientAuth';
 
 const STEPS = ['Contact & Shipping', 'Clinical Review', 'Pay with PayPal'];
 
@@ -43,6 +44,62 @@ export const Checkout: React.FC = () => {
   const [zip, setZip] = useState('');
   const [consent, setConsent] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [patient, setPatient] = useState<PatientSession | null>(null);
+  const [authReady, setAuthReady] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      const session = await fetchPatientSession();
+      if (cancelled) return;
+      setPatient(session);
+      if (session) {
+        setFirstName(session.firstName || '');
+        setLastName(session.lastName || '');
+        setEmail(session.email || '');
+        setPhone(session.phone || '');
+        setAddress(session.shippingAddress || '');
+        setApt(session.shippingApt || '');
+        setCity(session.shippingCity || '');
+        if (session.shippingState) setStateName(session.shippingState);
+        setZip(session.shippingZip || '');
+      }
+      setAuthReady(true);
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  if (!authReady) {
+    return (
+      <div className="min-h-[75vh] pt-32 pb-20 px-5 flex items-center justify-center text-sm text-[var(--brand-muted)]">
+        Checking your account…
+      </div>
+    );
+  }
+
+  if (!patient) {
+    return (
+      <div className="min-h-[75vh] pt-32 pb-20 px-5 flex flex-col items-center justify-center text-center bg-[var(--brand-surface)]">
+        <div className="max-w-md space-y-5">
+          <p className="eyebrow">Checkout</p>
+          <h1 className="font-display text-4xl text-[var(--brand-ink)]">Create an account to buy.</h1>
+          <p className="text-sm text-[var(--brand-muted)]">
+            Sign up on the main Becoming site. We save that you came from this storefront so the partner commission is kept.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-3 justify-center">
+            <a href={patientAccountUrl('signup', '/checkout')} className="inline-flex btn-primary-gold px-7 py-3.5 text-sm">
+              Sign up
+            </a>
+            <a href={patientAccountUrl('login', '/checkout')} className="inline-flex px-7 py-3.5 text-sm border border-[var(--brand-border)] rounded-full">
+              Sign in
+            </a>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   if (items.length === 0 && !submitting) {
     return (
@@ -268,7 +325,7 @@ export const Checkout: React.FC = () => {
                       <input
                         type="email"
                         value={email}
-                        onChange={(e) => setEmail(e.target.value)}
+                        readOnly
                         placeholder="clara@example.com"
                         className={inputClass('email')}
                       />

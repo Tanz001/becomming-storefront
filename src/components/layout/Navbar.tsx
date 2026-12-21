@@ -8,6 +8,7 @@ import { useCart } from '../../hooks/useCart';
 import { useStore } from '../../store/useStore';
 import { scrollToTarget } from '../../hooks/useLenis';
 import { cn } from '../../utils/format';
+import { patientAccountUrl } from '../../api/patientAuth';
 
 const NAV_LINKS = [
   { label: 'Programs', href: '/programs', type: 'route' as const },
@@ -82,7 +83,7 @@ export const Navbar: React.FC = () => {
             : 'bg-transparent border-b border-transparent'
         )}
       >
-        <div className="max-w-[1280px] mx-auto px-5 md:px-8 h-20 flex items-center justify-between gap-6">
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-5 md:px-8 h-20 flex items-center justify-between gap-3 md:gap-6">
           {/* Left: Brand Logo */}
           <Link
             to="/"
@@ -90,7 +91,11 @@ export const Navbar: React.FC = () => {
             className="flex items-center shrink-0 focus-visible:outline-none"
             aria-label="Storefront home"
           >
-            <BrandLogo variant={useDarkText ? 'light' : 'dark'} compact />
+            <BrandLogo
+              variant={useDarkText ? 'light' : 'dark'}
+              compact
+              className="max-w-[42vw] sm:max-w-none [&>span:last-child]:max-sm:hidden"
+            />
           </Link>
 
           {/* Center: Nav Links (Desktop) */}
@@ -117,7 +122,7 @@ export const Navbar: React.FC = () => {
           </nav>
 
           {/* Right: Utility Icons + Get Started CTA */}
-          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+            <div className="flex items-center gap-1 sm:gap-3 shrink-0">
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
@@ -188,14 +193,28 @@ export const Navbar: React.FC = () => {
               )}
             </button>
 
-            <MagneticButton
-              variant="gold"
-              size="sm"
-              onClick={() => navigate('/programs')}
-              className="hidden md:inline-flex ml-1"
+            <a
+              href={patientAccountUrl('signup')}
+              className={cn(
+                'inline-flex h-10 items-center rounded-full px-3 sm:px-4 text-sm font-medium transition-colors',
+                useDarkText
+                  ? 'text-[var(--brand-ink)] hover:bg-[var(--brand-ink)]/6'
+                  : 'text-[var(--brand-surface)] hover:bg-[var(--brand-surface)]/12'
+              )}
             >
-              View programs
-            </MagneticButton>
+              Sign up
+            </a>
+
+            <div className="hidden md:inline-flex">
+              <MagneticButton
+                variant="gold"
+                size="sm"
+                onClick={() => navigate('/programs')}
+                className="ml-1"
+              >
+                View programs
+              </MagneticButton>
+            </div>
 
             <button
               type="button"
@@ -271,6 +290,13 @@ export const Navbar: React.FC = () => {
                   <Heart className="w-4 h-4 text-[var(--brand-accent)]" />
                   Saved ({wishlistCount})
                 </button>
+                <a
+                  href={patientAccountUrl('signup')}
+                  className="inline-flex items-center gap-2 text-sm text-[var(--brand-surface)]/75 hover:text-[var(--brand-surface)] py-2"
+                >
+                  <User className="w-4 h-4 text-[var(--brand-accent)]" />
+                  Patient signup
+                </a>
                 <button
                   type="button"
                   onClick={() => {
@@ -280,7 +306,7 @@ export const Navbar: React.FC = () => {
                   className="inline-flex items-center gap-2 text-sm text-[var(--brand-surface)]/75 hover:text-[var(--brand-surface)] py-2 cursor-pointer"
                 >
                   <User className="w-4 h-4 text-[var(--brand-accent)]" />
-                  Patient Portal
+                  Patient account
                 </button>
               </motion.div>
             </nav>

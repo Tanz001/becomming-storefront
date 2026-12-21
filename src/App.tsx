@@ -30,6 +30,7 @@ import { ToastContainer } from './components/ui/ToastContainer';
 import { CookieBanner } from './components/ui/CookieBanner';
 import { useLenis } from './hooks/useLenis';
 import { useTenant } from './store/useTenant';
+import { consumePatientHandoff } from './api/patientAuth';
 
 const AppShell: React.FC = () => {
   const location = useLocation();
@@ -41,8 +42,9 @@ const AppShell: React.FC = () => {
   useLenis(status === 'ready');
 
   useEffect(() => {
+    consumePatientHandoff();
     void load();
-  }, [load, location.search]);
+  }, [load, location.search, location.hash]);
 
   useEffect(() => {
     window.scrollTo(0, 0);
